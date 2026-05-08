@@ -11,7 +11,7 @@
 .bg {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse 60% 50% at 80% 30%, #E8DDD4 0%, transparent 60%);
+  background: radial-gradient(ellipse 55% 45% at 78% 28%, rgba(198, 255, 0, 0.06) 0%, transparent 65%);
   pointer-events: none;
 }
 

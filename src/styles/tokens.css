@@ -4,14 +4,15 @@
 
 :root {
   /* Colors */
-  --color-cream:        #F7F5F0;
-  --color-white:        #ffffff;
-  --color-ink:          #1A1814;
-  --color-ink-mid:      #4A4740;
-  --color-ink-light:    #8A8780;
-  --color-accent:       #C4622D;
-  --color-accent-light: #F0E8E0;
-  --color-border:       #E2DED8;
+  --color-cream:        #08080E;   /* base page bg */
+  --color-white:        #0F0F18;   /* elevated surface (cards, sections) */
+  --color-surface-deep: #050508;   /* deepest surface (ds section, footer) */
+  --color-ink:          #EEEEE8;   /* primary text */
+  --color-ink-mid:      #8A8A9C;   /* secondary text */
+  --color-ink-light:    #4A4A60;   /* dim / decorative text */
+  --color-accent:       #C6FF00;   /* electric lime */
+  --color-accent-light: rgba(198, 255, 0, 0.07);
+  --color-border:       #1E1E2C;   /* subtle dark borders */
 
   /* Typography */
   --font-serif: 'DM Serif Display', serif;

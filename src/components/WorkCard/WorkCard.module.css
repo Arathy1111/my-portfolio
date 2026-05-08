@@ -68,7 +68,7 @@
 .year {
   font-family: var(--font-serif);
   font-size: 42px;
-  color: var(--color-border);
+  color: var(--color-ink-light);
   line-height: 1;
 }
 

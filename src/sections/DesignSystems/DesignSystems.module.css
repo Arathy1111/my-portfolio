@@ -1,6 +1,6 @@
 .section {
-  background: var(--color-ink);
-  color: var(--color-cream);
+  background: var(--color-surface-deep);
+  color: var(--color-ink);
   padding: var(--section-padding-y) var(--section-padding-x);
 }
 
@@ -16,7 +16,7 @@
   letter-spacing: var(--tracking-normal);
   margin-bottom: var(--space-8);
   font-weight: var(--weight-regular);
-  color: var(--color-cream);
+  color: var(--color-ink);
 }
 
 .grid {
