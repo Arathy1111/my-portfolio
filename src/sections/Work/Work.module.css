@@ -1,0 +1,25 @@
+.work {
+  background: var(--color-cream);
+  padding: var(--section-padding-y) var(--section-padding-x);
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: var(--text-section);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-normal);
+  margin-bottom: var(--space-8);
+  font-weight: var(--weight-regular);
+  color: var(--color-ink);
+}
+
+.grid {
+  display: grid;
+  gap: 2px;
+}
+
+@media (max-width: 768px) {
+  .work {
+    padding: 60px var(--space-5);
+  }
+}

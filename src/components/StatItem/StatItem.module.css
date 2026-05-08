@@ -1,0 +1,18 @@
+.stat {
+  text-align: right;
+}
+
+.value {
+  font-family: var(--font-serif);
+  font-size: 36px;
+  line-height: 1;
+  color: var(--color-ink);
+}
+
+.label {
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--color-ink-light);
+  margin-top: var(--space-1);
+}

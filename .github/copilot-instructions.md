@@ -3,42 +3,56 @@
 ## Stack
 
 - **React 18** with **TypeScript** (strict mode)
-- **Vite** for bundling and dev server
-- **CSS Modules** or **Tailwind CSS** for styling (update this once decided)
-- **React Router** for client-side routing (if multi-page)
+- **Vite 8** for bundling and dev server
+- **CSS Modules** for component-scoped styles
+- **DM Serif Display** + **DM Sans** (Google Fonts) for typography
 
-## Build, Dev & Test Commands
+## Build & Dev Commands
 
 ```bash
-npm run dev        # Start dev server (Vite)
-npm run build      # Production build
-npm run preview    # Preview production build locally
+npm run dev        # Start dev server (http://localhost:5173)
+npm run build      # tsc -b && vite build
+npm run preview    # Preview production build
 npm run lint       # ESLint
-npm run type-check # tsc --noEmit
-npm test           # Run all tests (Vitest)
-npx vitest run src/components/SomeComponent.test.tsx  # Run a single test file
 ```
-
-> Update these once `package.json` scripts are finalized.
 
 ## Project Structure
 
 ```
 src/
-  components/     # Reusable UI components
-  sections/       # Page sections (Hero, About, Projects, Contact, etc.)
-  hooks/          # Custom React hooks
-  assets/         # Images, fonts, icons
-  styles/         # Global styles or Tailwind config
-  data/           # Static content (projects list, skills, etc.) — prefer .ts files over JSON
-  App.tsx
-  main.tsx
+  styles/
+    tokens.css        # All design tokens — single source of truth for CSS vars
+  data/               # Typed content (projects, skills, stats, designSystems)
+  components/         # Reusable UI primitives — each has index.tsx + .module.css
+    Button/           # variant: 'primary' | 'ghost'
+    DsCard/
+    MetricItem/
+    Navbar/
+    SectionTag/
+    SkillRow/
+    StatItem/
+    WorkCard/
+  sections/           # Full-page sections composed from components
+    Hero/ About/ Work/ DesignSystems/ Contact/ Footer/
+  hooks/
+    useFadeUp.ts      # IntersectionObserver-based scroll animation
+  App.tsx             # Composes Navbar + sections
+  index.css           # Imports tokens.css, reset, base styles
 ```
 
 ## Key Conventions
 
-- **Content is data**: Portfolio content (projects, skills, experience) lives in `src/data/` as typed TypeScript objects, not hardcoded in JSX. Components consume these as props.
-- **Component structure**: Each component in its own folder — `ComponentName/index.tsx` + `ComponentName.module.css` (or `.test.tsx` if tested).
-- **TypeScript**: All props typed with interfaces (not inline types). Avoid `any`. Enable `strict: true` in `tsconfig.json`.
-- **No default exports for data files**: Use named exports in `src/data/` so tree-shaking works and imports are explicit.
-- **Accessibility**: Portfolio is a public-facing site — use semantic HTML (`<section>`, `<nav>`, `<main>`, `aria-*` where needed), especially for interactive elements.
+- **Design tokens first**: All colors, spacing, typography, and transitions live in `src/styles/tokens.css` as CSS custom properties. Never hardcode values — always use a token.
+- **Content is data**: All portfolio text (projects, skills, stats) lives in `src/data/` as typed TypeScript exports. Components receive this as props and never hardcode copy.
+- **CSS Modules**: Every component has its own `.module.css`. Global utility classes (`fade-up`, `visible`) are defined in `index.css` only.
+- **`useFadeUp` hook**: Apply scroll-triggered fade-in by calling `const ref = useFadeUp<HTMLDivElement>()` and adding `ref={ref}` + `className="fade-up"` to the element.
+- **Component folder structure**: `ComponentName/index.tsx` + `ComponentName/ComponentName.module.css`. No barrel `index.ts` files — import directly from the folder.
+- **Named exports only**: All components and data use named exports (no default exports except `App`).
+
+## Design Tokens Reference
+
+Colors: `--color-cream`, `--color-ink`, `--color-ink-mid`, `--color-ink-light`, `--color-accent` (#C4622D), `--color-border`  
+Typography: `--font-serif` (DM Serif Display), `--font-sans` (DM Sans)  
+Spacing: `--space-1` (4px) through `--space-10` (100px) on a base-8 scale  
+Layout: `--section-padding-x: 48px`, `--section-padding-y: 100px`
+

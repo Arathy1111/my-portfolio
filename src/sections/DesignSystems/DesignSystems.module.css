@@ -1,0 +1,36 @@
+.section {
+  background: var(--color-ink);
+  color: var(--color-cream);
+  padding: var(--section-padding-y) var(--section-padding-x);
+}
+
+/* Override SectionTag accent color on dark background */
+.section :global(.sectionTag) {
+  color: var(--color-accent);
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: var(--text-section);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-normal);
+  margin-bottom: var(--space-8);
+  font-weight: var(--weight-regular);
+  color: var(--color-cream);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 60px var(--space-5);
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

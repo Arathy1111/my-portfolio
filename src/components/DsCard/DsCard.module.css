@@ -1,0 +1,29 @@
+.card {
+  background: rgba(255, 255, 255, 0.04);
+  padding: var(--space-6);
+  border: 0.5px solid rgba(255, 255, 255, 0.08);
+  transition: background var(--transition-fast);
+}
+
+.card:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.icon {
+  font-size: 24px;
+  margin-bottom: var(--space-5);
+  opacity: 0.6;
+}
+
+.title {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-medium);
+  margin-bottom: 10px;
+  color: var(--color-cream);
+}
+
+.description {
+  font-size: var(--text-base);
+  color: rgba(247, 245, 240, 0.5);
+  line-height: 1.7;
+}
